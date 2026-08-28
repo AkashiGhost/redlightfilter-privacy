@@ -19,15 +19,17 @@
 <body>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="meta">RedLightFilter: night light · Effective 9 August 2026</p>
+    <p class="meta">RedLightFilter: night light · Effective 28 August 2026</p>
 
     <p>RedLightFilter: night light, shown as Luna after installation, is developed by Akash Manmohan. It is a local screen-filter app for Android.</p>
 
     <h2>Data collection and sharing</h2>
-    <p>This app does not collect, store, transmit, sell, or share personal or sensitive user data. It has no accounts, ads, analytics, payment SDK, or third-party data-collection SDK, and it requests no network permission.</p>
+    <p>Luna does not transmit app data off your device, sell data, or share data with the developer or third parties. It has no accounts, ads, analytics, payment SDK, or third-party data-collection SDK, and it requests no network permission. Purchases are handled by Google Play, not inside Luna.</p>
 
     <h2>Local app data</h2>
-    <p>Filter modes, strength, dim level, schedules, shortcuts, and other preferences are stored only on the device. The developer receives no user data. Local app data can be removed through Android's app-storage controls or by uninstalling the app.</p>
+    <p>Luna stores filter modes, strength, dim level, schedules, shortcuts, haptic preferences, and consent choices on your device. If you choose per-app exceptions, Luna also stores the selected app package names. If you enter coordinates for a solar schedule, those coordinates are stored locally and used for calculations on your device. Luna does not request your device's location permission.</p>
+    <p>From version 0.2.7 (build 10), Luna disables Android backup and excludes its data from cloud backup and device transfer. Earlier versions allowed Android backup. Updating Luna does not claim to erase backups that Android may already hold; you can manage those through your device or Google account's backup controls.</p>
+    <p>Clear Luna's storage in Android Settings or uninstall the app to remove its local settings. Clearing storage resets your configuration and consent choices. No developer account or server-side deletion request is needed.</p>
 
     <h2>Permissions and device access</h2>
     <ul>
@@ -35,22 +37,27 @@
       <li><strong>Foreground service:</strong> keeps a user-enabled filter running while other apps are open.</li>
       <li><strong>Notifications:</strong> optional; provides an ongoing local control for pausing or turning off the filter.</li>
       <li><strong>Start after reboot:</strong> restores an enabled filter locally after the device restarts.</li>
-      <li><strong>Usage access:</strong> optional and off by default; used only for user-configured per-app exceptions by checking which app is in the foreground. This information stays on the device and is not stored or transmitted by the developer.</li>
+      <li><strong>Usage access:</strong> optional and off by default; used for per-app exceptions by checking which app is in the foreground. Luna does not store an app-usage history or send this information off the device. Your selected exception app package names remain in local settings.</li>
     </ul>
+
+    <h2>Optional Accessibility service</h2>
+    <p>Luna Tap compatibility is optional and off by default. It uses Android's Accessibility service to display the filter as an accessibility overlay, so your own taps can reach the app underneath while the filter stays visible. Luna is a general screen-filter app, not a disability-focused accessibility tool, and its ordinary filter works without this service.</p>
+    <p>The service cannot retrieve screen content, receives no accessibility events, and does not record taps, perform gestures, filter keys, control magnification, or take screenshots. It does not collect or share data. Per-app exceptions use the separate Usage access described above, not Accessibility.</p>
+    <p>Luna shows a separate in-app explanation before asking you to continue to Android's Accessibility settings. You can choose Not now and keep using Luna. Enabling the service requires both your in-app consent and a separate Android Settings choice. You can turn it off at any time in Android Settings; Luna then uses its ordinary overlay.</p>
 
     <h2 id="data-safety">Data safety</h2>
     <ul>
-      <li>No data is collected.</li>
+      <li>No app data is transmitted off-device by Luna.</li>
       <li>No data is shared with third parties.</li>
       <li>No account is required.</li>
       <li>No advertising ID is used.</li>
     </ul>
 
     <h2>Current functionality</h2>
-    <p>The app applies a system-wide coloured and extra-dim overlay, runs user-configured schedules locally, and offers local controls through its notification, Quick Settings tile, and home-screen widget. Android blocks overlays on protected surfaces such as some payment and system screens; Luna automatically steps aside on those surfaces.</p>
+    <p>The app applies a coloured and extra-dim overlay, runs user-configured schedules locally, and offers local controls through its notification, Quick Settings tile, and home-screen widget. Android and other apps can restrict overlays on some surfaces. Visibility and touch behaviour can vary by device, app, and overlay mode.</p>
 
     <h2>Children's privacy</h2>
-    <p>The app does not collect personal information from children or adults. A parent or guardian can remove all local app data by clearing storage or uninstalling the app.</p>
+    <p>Luna does not transmit children's or adults' app data off the device. A parent or guardian can remove local settings by clearing Luna's storage or uninstalling the app.</p>
 
     <h2>Contact</h2>
     <p>Privacy questions can be sent to <a href="mailto:kumarmanmohan009@gmail.com">kumarmanmohan009@gmail.com</a>.</p>

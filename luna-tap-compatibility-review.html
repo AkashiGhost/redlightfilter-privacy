@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Tap compatibility — Google Play review demonstration</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0a0c12; color: #e8e6df; line-height: 1.6; }
+    main { width: min(100% - 32px, 800px); margin: auto; padding: 24px 0 48px; }
+    a { color: #f0be69; }
+    video { display: block; width: min(100%, 540px); height: auto; margin: 24px auto; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Luna Tap compatibility</h1>
+  <p>Google Play review demonstration, recorded 28 August 2026.</p>
+  <p><strong>RedLightFilter: night light</strong> (launcher name: Luna), package
+    <code>app.luma.redlightfilter</code>, version <strong>0.2.7-sunborn-v5 (10)</strong>.</p>
+  <video controls playsinline preload="metadata" aria-label="Captioned demonstration of Luna's optional Accessibility service">
+    <source src="luna-tap-compatibility-0.2.7-short.mp4" type="video/mp4">
+    <a href="luna-tap-compatibility-0.2.7-short.mp4">Download the demonstration video</a>.
+  </video>
+  <p><a href="luna-tap-compatibility-0.2.7-short.mp4">Open or download the short MP4</a> ·
+    <a href="luna-tap-compatibility-0.2.7.mp4">Longer setup and demonstration</a> ·
+    <a href="index.html">Privacy policy</a>. No sign-in is required.</p>
+
+  <h2>Recording conditions</h2>
+  <p>This is the actual release-signed APK running on an Android 16 emulator,
+    using an isolated test installation with no Google account. The ordinary
+    Display over other apps permission was enabled before recording;
+    Accessibility started off. No Accessibility permission was pre-granted.</p>
+  <p>The short video starts with the app opening, then shows fresh setup, consent,
+    use, and revocation in separately recorded chapters. It removes unrelated
+    onboarding and long idle intervals; the longer video retains more setup.
+    Joins are labelled in the captions above the phone screen. It has no audio;
+    captions explain the actions without covering the app or Android's warning.
+    No app screen, consent text, or system permission screen was generated or replaced.</p>
+
+  <h2>What to look for</h2>
+  <ol>
+    <li><strong>0:00:</strong> Open Luna and finish ordinary onboarding. No login is required.</li>
+    <li><strong>0:27:</strong> Read the separate normal-use disclosure, reached without opening a menu.</li>
+    <li><strong>0:44:</strong> Choose Not now; the ordinary filter remains available and can be turned off.</li>
+    <li><strong>0:56:</strong> Reopen the same disclosure from Settings. Refuse, reopen, then choose Continue to Android Settings.</li>
+    <li><strong>1:31:</strong> Enable Luna Tap compatibility through Android's separate Allow confirmation.</li>
+    <li><strong>1:59:</strong> Open Color and motion in Android Settings with a real tap while the red filter stays visible.</li>
+    <li><strong>2:28:</strong> Disable the service through Android's Turn off confirmation. Return to Luna with the ordinary filter available.</li>
+  </ol>
+
+  <h2>Service purpose and limits</h2>
+  <p>Luna is a general screen-filter app, not a disability-focused accessibility
+    tool. This service is optional and off by default. After in-app consent and
+    Android permission, it hosts the filter as <code>TYPE_ACCESSIBILITY_OVERLAY</code>
+    so the user's taps can reach the underlying app while the filter remains visible.
+    Some controls reject touches under an ordinary application overlay; this is
+    the compatibility problem the feature addresses.</p>
+  <p>The overlay is non-touchable and non-focusable. The service cannot retrieve
+    screen content, requests no accessibility events, and does not record taps,
+    perform gestures, or collect or share data. Runtime inspection of this build
+    reports zero service capabilities and empty event and feedback types.
+    Per-app exceptions use separate, optional Usage access, not this service.</p>
+  <p>Disabling Accessibility restores Luna's ordinary application overlay.
+    Android or other apps can restrict ordinary overlays on protected surfaces.
+    This demonstration verifies the shown Settings controls; it does not claim
+    that every third-party app works with the filter. Google Play approval of
+    this Accessibility use case is being requested, not asserted.</p>
+
+  <h2>Artifact identity</h2>
+  <p>AAB SHA-256: <code>4363AE2BB8BBF4CCACB633BDD3CA2CAD988D738A2C2F10E8C84D46F7E0FBF60C</code></p>
+  <p>Recorded APK SHA-256: <code>B30757B0556556857AC2EDCAF3EC7AC5EC3E777F077FF655F764B8E704C6678A</code></p>
+  <p>Developer: Akash Manmohan ·
+    <a href="mailto:kumarmanmohan009@gmail.com">kumarmanmohan009@gmail.com</a></p>
+</main>
+</body>
+</html>
