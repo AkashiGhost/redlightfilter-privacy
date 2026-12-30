@@ -16,61 +16,72 @@
 <body>
 <main>
   <h1>Luna Tap compatibility</h1>
-  <p>Google Play review demonstration, recorded 28 August 2026.</p>
-  <p><strong>RedLightFilter: night light</strong> (launcher name: Luna), package
-    <code>app.luma.redlightfilter</code>, version <strong>0.2.7-sunborn-v5 (10)</strong>.</p>
+  <p>Google Play review demonstration, recorded 31 December 2026.</p>
+  <p><strong>Red Light Filter: Extra Dim</strong> (earlier called RedLightFilter: night light; launcher name: Luna), package
+    <code>app.luma.redlightfilter</code>, version <strong>0.3.5 (17)</strong>.</p>
   <video controls playsinline preload="metadata" aria-label="Captioned demonstration of Luna's optional Accessibility service">
-    <source src="luna-tap-compatibility-0.2.7-short.mp4" type="video/mp4">
-    <a href="luna-tap-compatibility-0.2.7-short.mp4">Download the demonstration video</a>.
+    <source src="luna-tap-compatibility-0.3.5.mp4" type="video/mp4">
+    <a href="luna-tap-compatibility-0.3.5.mp4">Download the demonstration video</a>.
   </video>
-  <p><a href="luna-tap-compatibility-0.2.7-short.mp4">Open or download the short MP4</a> ·
-    <a href="luna-tap-compatibility-0.2.7.mp4">Longer setup and demonstration</a> ·
-    <a href="index.html">Privacy policy</a>. No sign-in is required.</p>
+  <p><a href="luna-tap-compatibility-0.3.5.mp4">Open or download the MP4 (2:56)</a> ·
+    <a href="index.html">Privacy policy</a>. No sign-in is required.
+    Earlier version: <a href="luna-tap-compatibility-0.2.7-short.mp4">0.2.7 demonstration</a>.</p>
+
+  <h2>What changed since the last demonstration</h2>
+  <p>The purpose of the service is the same: it hosts the screen filter. In this
+    version the filter window also covers notifications and the lock screen while
+    the service is on. The in-app notice says so before the user agrees. The
+    service has no new capabilities and still cannot read the screen.</p>
 
   <h2>Recording conditions</h2>
   <p>This is the actual release-signed APK running on an Android 16 emulator,
     using an isolated test installation with no Google account. The ordinary
     Display over other apps permission was enabled before recording;
     Accessibility started off. No Accessibility permission was pre-granted.</p>
-  <p>The short video starts with the app opening, then shows fresh setup, consent,
-    use, and revocation in separately recorded chapters. It removes unrelated
-    onboarding and long idle intervals; the longer video retains more setup.
-    Joins are labelled in the captions above the phone screen. It has no audio;
-    captions explain the actions without covering the app or Android's warning.
-    No app screen, consent text, or system permission screen was generated or replaced.</p>
+  <p>The video is made of separately recorded chapters, numbered beside the phone
+    screen, with idle time removed. It has no audio; the captions sit outside the
+    phone picture. No app screen, consent text, or system permission screen was
+    generated or replaced.</p>
 
   <h2>What to look for</h2>
   <ol>
-    <li><strong>0:00:</strong> Open Luna and finish ordinary onboarding. No login is required.</li>
-    <li><strong>0:27:</strong> Read the separate normal-use disclosure, reached without opening a menu.</li>
-    <li><strong>0:44:</strong> Choose Not now; the ordinary filter remains available and can be turned off.</li>
-    <li><strong>0:56:</strong> Reopen the same disclosure from Settings. Refuse, reopen, then choose Continue to Android Settings.</li>
-    <li><strong>1:31:</strong> Enable Luna Tap compatibility through Android's separate Allow confirmation.</li>
-    <li><strong>1:59:</strong> Open Color and motion in Android Settings with a real tap while the red filter stays visible.</li>
-    <li><strong>2:28:</strong> Disable the service through Android's Turn off confirmation. Return to Luna with the ordinary filter available.</li>
+    <li><strong>0:00:</strong> Open Luna and finish ordinary setup. No login is required.</li>
+    <li><strong>0:40:</strong> The separate full notice appears by itself in normal use, without opening a menu.</li>
+    <li><strong>0:47:</strong> Find the same option in Settings, under Where the tint reaches.</li>
+    <li><strong>0:56:</strong> Read the notice again and choose Not now. Nothing is enabled.</li>
+    <li><strong>1:05:</strong> Ask again. The full notice is shown again; choose Continue to Android Settings.</li>
+    <li><strong>1:13:</strong> Turn on Luna Tap compatibility in Android's Accessibility settings.</li>
+    <li><strong>1:31:</strong> Choose Allow on Android's own confirmation. Luna shows the option as on.</li>
+    <li><strong>1:47:</strong> Turn the red filter on.</li>
+    <li><strong>1:56:</strong> Open Display size and text in Android Settings with a real tap while the filter stays visible.</li>
+    <li><strong>2:09:</strong> Open the notification panel. The filter covers it.</li>
+    <li><strong>2:22:</strong> Turn the screen off and on. The filter covers the lock screen, and the phone unlocks as usual.</li>
+    <li><strong>2:35:</strong> Disable the service through Android's Turn off confirmation.</li>
+    <li><strong>2:47:</strong> Return to Luna. The ordinary filter still works.</li>
   </ol>
 
   <h2>Service purpose and limits</h2>
   <p>Luna is a general screen-filter app, not a disability-focused accessibility
     tool. This service is optional and off by default. After in-app consent and
-    Android permission, it hosts the filter as <code>TYPE_ACCESSIBILITY_OVERLAY</code>
-    so the user's taps can reach the underlying app while the filter remains visible.
-    Some controls reject touches under an ordinary application overlay; this is
-    the compatibility problem the feature addresses.</p>
+    Android permission, it hosts the filter as <code>TYPE_ACCESSIBILITY_OVERLAY</code>.
+    That does two things an ordinary application overlay cannot do reliably: the user's taps
+    reach the app underneath while the filter remains visible, and the filter
+    also covers notifications and the lock screen, so they are not suddenly
+    bright at night.</p>
   <p>The overlay is non-touchable and non-focusable. The service cannot retrieve
     screen content, requests no accessibility events, and does not record taps,
-    perform gestures, or collect or share data. Runtime inspection of this build
-    reports zero service capabilities and empty event and feedback types.
+    perform gestures, or collect or share data. It does not read notifications.
+    Its service configuration declares every optional capability as off.
     Per-app exceptions use separate, optional Usage access, not this service.</p>
   <p>Disabling Accessibility restores Luna's ordinary application overlay.
-    Android or other apps can restrict ordinary overlays on protected surfaces.
-    This demonstration verifies the shown Settings controls; it does not claim
-    that every third-party app works with the filter. Google Play approval of
-    this Accessibility use case is being requested, not asserted.</p>
+    Android or other apps can restrict overlays on protected surfaces, and what
+    the filter covers can differ between phones. This demonstration verifies the
+    screens shown; it does not claim that every third-party app works with the
+    filter.</p>
 
   <h2>Artifact identity</h2>
-  <p>AAB SHA-256: <code>4363AE2BB8BBF4CCACB633BDD3CA2CAD988D738A2C2F10E8C84D46F7E0FBF60C</code></p>
-  <p>Recorded APK SHA-256: <code>B30757B0556556857AC2EDCAF3EC7AC5EC3E777F077FF655F764B8E704C6678A</code></p>
+  <p>AAB SHA-256: <code>F60F4175BF0D7C64F04CD564B7EF18291342BE907085A50430395F8A16352D05</code></p>
+  <p>Recorded APK SHA-256: <code>F50B7B74061BA360EC59A96055177B591C96E29B6C294A445E5135990ADF33CA</code></p>
   <p>Developer: Akash Manmohan ·
     <a href="mailto:kumarmanmohan009@gmail.com">kumarmanmohan009@gmail.com</a></p>
 </main>
